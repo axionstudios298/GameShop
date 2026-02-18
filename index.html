@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axion Studios | Sipariş Paneli</title>
+    <style>
+        :root { --bg-dark: #121212; --card-bg: #1e1e1e; --accent: #007bff; --text-gray: #b5b5b5; --border: #333; }
+        body { background: var(--bg-dark); color: white; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        h1 { font-size: 1.8rem; letter-spacing: -1px; margin-bottom: 30px; }
+        
+        .layout { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
+        
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
+        
+        /* Oyun Kartı */
+        .game-list { margin-bottom: 20px; }
+        .game-card { display: flex; align-items: center; gap: 15px; background: #252525; padding: 12px; border-radius: 4px; margin-bottom: 10px; border: 1px solid transparent; }
+        .game-card img { width: 60px; height: 80px; object-fit: cover; background: #333; border-radius: 4px; }
+        .game-info { flex-grow: 1; }
+        .price { color: #fff; font-weight: bold; background: var(--accent); padding: 4px 8px; border-radius: 4px; font-size: 0.9rem; }
+
+        /* Form */
+        label { display: block; color: var(--text-gray); font-size: 0.75rem; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; }
+        input, select { width: 100%; padding: 12px; background: #333; border: 1px solid #444; color: white; border-radius: 4px; margin-bottom: 15px; box-sizing: border-box; }
+        
+        .btn-order { width: 100%; padding: 18px; background: white; color: black; border: none; border-radius: 4px; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+        .btn-order:hover { background: var(--accent); color: white; }
+
+        .total-row { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AXION STUDIOS</h1>
+    
+    <form action="https://formspree.io/f/meelzzll" method="POST" class="layout">
+        
+        <div class="card">
+            <label>Mevcut Oyunlar ve Sürümler</label>
+            
+            <div class="game-card">
+                <img src="beanfootball.jpg" alt="Beanfootball">
+                <div class="game-info">
+                    <strong>Beanfootball</strong><br>
+                    <small style="color:var(--text-gray)">Sürüm: 2.5 / 2.4 / 2.3</small>
+                </div>
+                <div class="price">18₺</div>
+            </div>
+
+            <div class="game-card">
+                <img src="hookcook.jpg" alt="Hook & Cook">
+                <div class="game-info">
+                    <strong>Hook & Cook</strong><br>
+                    <small style="color:var(--text-gray)">Sürüm: 1.3.3 / 1.3.2 / 1.3.0</small>
+                </div>
+                <div class="price">12₺</div>
+            </div>
+
+            <label style="margin-top:20px;">Sipariş Seçimi</label>
+            <select name="secilen_oyun_ve_surum" required>
+                <option value="" disabled selected>Oyun ve Sürüm Seçiniz</option>
+                <optgroup label="Beanfootball (18₺)">
+                    <option value="Beanfootball 2.5">Beanfootball v2.5</option>
+                    <option value="Beanfootball 2.4">Beanfootball v2.4</option>
+                    <option value="Beanfootball 2.3">Beanfootball v2.3</option>
+                </optgroup>
+                <optgroup label="Hook & Cook (12₺)">
+                    <option value="Hook & Cook 1.3.3">Hook & Cook v1.3.3</option>
+                    <option value="Hook & Cook 1.3.2">Hook & Cook v1.3.2</option>
+                    <option value="Hook & Cook 1.3.0">Hook & Cook v1.3.0</option>
+                </optgroup>
+            </select>
+
+            <label>Ek Notlar</label>
+            <input type="text" name="not" placeholder="Siparişle ilgili notunuz...">
+        </div>
+
+        <div class="card">
+            <label>Siparişi Tamamla</label>
+            <input type="text" name="musteri_ad_soyad" placeholder="Ad Soyad" required>
+            <input type="email" name="musteri_email" placeholder="E-posta" required>
+            
+            <div class="total-row">
+                <span>Durum:</span>
+                <span style="color:#00ff00">SİPARİŞE HAZIR</span>
+            </div>
+            
+            <p style="font-size: 0.7rem; color: #666; margin: 20px 0;">"Siparişi Onayla" butonuna bastığınızda talebiniz Axion Studios sistemine iletilecektir.</p>
+            
+            <button type="submit" class="btn-order">Siparişi Onayla</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
